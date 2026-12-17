@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101828">
+<title>ALL IN ONE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f4f8;color:#172033}
+header{background:#101828;color:white;padding:17px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
+.logo{font-size:23px;font-weight:bold;letter-spacing:1px}
+header button,.action{border:0;border-radius:9px;padding:10px;background:#27364e;color:white;cursor:pointer}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px;background:white;position:sticky;top:57px;z-index:4}
+nav button{border:0;background:#edf1f7;padding:11px 15px;border-radius:20px;white-space:nowrap;cursor:pointer}
+nav button.active{background:#1769ff;color:white}
+main{max-width:850px;margin:auto;padding:15px}
+.section{display:none}
+.section.active{display:block}
+h2{margin-top:10px}
+.card{background:white;padding:16px;border-radius:14px;margin:12px 0;box-shadow:0 2px 8px #0000000a}
+textarea,input{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;margin:7px 0;font:inherit}
+.primary{background:#1769ff;color:white;border:0;padding:12px 18px;border-radius:9px;cursor:pointer}
+.post{white-space:pre-wrap;overflow-wrap:anywhere}
+small{color:#78849a}
+footer{text-align:center;padding:25px;color:#78849a}
+body.dark{background:#101828;color:white}
+body.dark .card,body.dark nav{background:#1e293b;color:white}
+body.dark nav button{background:#34435a;color:white}
+body.dark textarea,body.dark input{background:#263449;color:white}
+.item{padding:13px;border-bottom:1px solid #ddd}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">ALL IN ONE 🌍</div>
+ <button onclick="toggleDark()">☾</button>
+</header>
+
+<nav>
+ <button class="active" onclick="show('home',this)">Home</button>
+ <button onclick="show('news',this)">News</button>
+ <button onclick="show('sports',this)">Sports</button>
+ <button onclick="show('social',this)">Social</button>
+ <button onclick="show('videos',this)">Videos</button>
+ <button onclick="show('live',this)">Live</button>
+ <button onclick="show('chat',this)">Chat</button>
+ <button onclick="show('profile',this)">Profile</button>
+</nav>
+
+<main>
+
+<section id="home" class="section active">
+ <h2>Welcome to ALL IN ONE</h2>
+ <p>Your world. Your news. Your sports. Your community.</p>
+ <div class="card">
+  <h3>🌍 Global Platform</h3>
+  Discover news, sports, videos and social updates in one place.
+ </div>
+ <div class="card">
+  <h3>📱 Social Community</h3>
+  Share your ideas, photos and videos with the world.
+ </div>
+ <div class="card">
+  <h3>🏆 Sports Center</h3>
+  Follow sports from around the world.
+ </div>
+</section>
+
+<section id="news" class="section">
+ <h2>🌍 World News</h2>
+ <input id="newsSearch" placeholder="Search news..." oninput="filterItems('newsList',this.value)">
+ <div id="newsList">
+  <div class="card item">Breaking News<br><small>Connect a real news API to display current news.</small></div>
+  <div class="card item">Technology<br><small>Latest technology updates.</small></div>
+  <div class="card item">World News<br><small>International news sources.</small></div>
+ </div>
+</section>
+
+<section id="sports" class="section">
+ <h2>🏆 All Sports</h2>
+ <div class="card">⚽ Football – Live scores and fixtures</div>
+ <div class="card">🏀 Basketball – Scores and results</div>
+ <div class="card">🎾 Tennis – Matches and tournaments</div>
+ <div class="card">🏏 Cricket – Fixtures and results</div>
+ <div class="card">🏃 Athletics – Global events</div>
+ <p><small>Live scores require a connected sports data API.</small></p>
+</section>
+
+<section id="social" class="section">
+ <h2>📱 Social Feed</h2>
+ <div class="card">
+  <h3>Create a post</h3>
+  <textarea id="postText" rows="3" placeholder="What's happening?"></textarea>
+  <button class="primary" onclick="addPost()">Publish Post</button>
+ </div>
+ <div id="posts">
+  <div class="card">
+   <b>ALL IN ONE</b>
+   <p>Welcome to our global community! 🌍</p>
+   <button class="primary" onclick="likePost(this)">❤️ Like 0</button>
+  </div>
+ </div>
+</section>
+
+<section id="videos" class="section">
+ <h2>▶️ Videos</h2>
+ <div class="card">
+  <h3>Upload a video</h3>
+  <input type="file" id="videoFile" accept="video/*">
+  <p><small>Local preview only. Cloud video storage is required for public uploads.</small></p>
+  <button class="primary" onclick="previewVideo()">Preview Video</button>
+  <div id="videoPreview"></div>
+ </div>
+</section>
+
+<section id="live" class="section">
+ <h2>🔴 Live Streaming</h2>
+ <div class="card">
+  <h3>Live Video</h3>
+  <p>Watch live broadcasts from around the world.</p>
+  <p><small>A streaming provider and server integration are required to broadcast and watch live.</small></p>
+ </div>
+</section>
+
+<section id="chat" class="section">
+ <h2>💬 Messages</h2>
+ <div class="card">
+  <p>ALL IN ONE Chat</p>
+  <input id="message" placeholder="Write a message...">
+  <button class="primary" onclick="sendMessage()">Send</button>
+  <div id="messages"></div>
+  <small>Local demo only. Real private messaging requires authentication and a database.</small>
+ </div>
+</section>
+
+<section id="profile" class="section">
+ <h2>👤 My Profile</h2>
+ <div class="card">
+  <input id="username" placeholder="Your name">
+  <button class="primary" onclick="saveProfile()">Save Profile</button>
+  <p id="profileName">Welcome!</p>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ ALL IN ONE © 2026<br>
+ One Platform. Everything Together.
+</footer>
+
+<script>
+function show(id,btn){
+ document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+}
+function toggleDark(){
+ document.body.classList.toggle('dark');
+}
+function addPost(){
+ const text=document.getElementById('postText').value.trim();
+ if(!text)return alert('Write something first!');
+ const post=document.createElement('div');
+ post.className='card';
+ const name=localStorage.getItem('allinone_name')||'User';
+ const p=document.createElement('p');
+ p.className='post';
+ p.textContent=text;
+ const b=document.createElement('b');
+ b.textContent=name;
+ const like=document.createElement('button');
+ like.className='primary';
+ like.textContent='❤️ Like 0';
+ like.onclick=function(){likePost(like)};
+ post.append(b,p,like);
+ document.getElementById('posts').prepend(post);
+ document.getElementById('postText').value='';
+}
+function likePost(btn){
+ let count=Number(btn.dataset.count||0);
+ count++;
+ btn.dataset.count=count;
+ btn.textContent='❤️ Like '+count;
+}
+function previewVideo(){
+ const file=document.getElementById('videoFile').files[0];
+ if(!file)return alert('Choose a video first');
+ const url=URL.createObjectURL(file);
+ const v=document.createElement('video');
+ v.src=url;v.controls=true;v.style.width='100%';
+ const area=document.getElementById('videoPreview');
+ area.replaceChildren(v);
+}
+function sendMessage(){
+ const input=document.getElementById('message');
+ if(!input.value.trim())return;
+ const p=document.createElement('p');
+ p.textContent='You: '+input.value;
+ document.getElementById('messages').append(p);
+ input.value='';
+}
+function saveProfile(){
+ const name=document.getElementById('username').value.trim();
+ if(!name)return;
+ localStorage.setItem('allinone_name',name);
+ document.getElementById('profileName').textContent='Welcome, '+name+'!';
+}
+function filterItems(id,value){
+ const q=value.toLowerCase();
+ document.querySelectorAll('#'+id+' .item').forEach(item=>{
+ item.style.display=item.textContent.toLowerCase().includes(q)?'':'none';
+ });
+}
+</script>
+</body>
+</html>
